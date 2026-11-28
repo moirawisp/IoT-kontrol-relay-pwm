@@ -74,4 +74,4 @@ Kebutuhan: Mosquitto, Node.js, Node-RED, palet `node-red-dashboard`, Python 3, d
 
 ## Video Demo
 
-File video ada di `demo.mp4`.
+[Klik di sini untuk menonton video demo](https://github.com/moirawisp/IoT-kontrol-relay-pwm/raw/main/demo.mp4)
