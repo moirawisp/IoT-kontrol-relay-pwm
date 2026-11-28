@@ -31,8 +31,8 @@ Python (pengganti ESP32)  <-->  Mosquitto (localhost:1883)  <-->  Node-RED Dashb
 |---|---|
 | `flow-kontrol-relay-pwm.json` | Hasil ekspor flow Node-RED |
 | `iot_device.py` | Kode Python pengganti ESP32 |
-| `screenshot/dashboard.png` | Screenshot dashboard yang berjalan |
-| `video/demo.mp4` | Video demo kontrol dari dashboard ke perangkat |
+| `dashboard.png` | Screenshot dashboard yang berjalan |
+| `demo.mp4` | Video demo kontrol dari dashboard ke perangkat |
 
 ## Spesifikasi Perangkat (Simulasi)
 
@@ -74,4 +74,4 @@ Kebutuhan: Mosquitto, Node.js, Node-RED, palet `node-red-dashboard`, Python 3, d
 
 ## Video Demo
 
-File video ada di `video/demo.mp4`.
+File video ada di `demo.mp4`.
