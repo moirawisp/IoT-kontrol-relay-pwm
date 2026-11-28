@@ -1,0 +1,311 @@
+[
+    {
+        "id": "tab_t10",
+        "type": "tab",
+        "label": "Tugas Materi 10 - Relay & PWM",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "t10_in_suhu",
+        "type": "mqtt in",
+        "z": "tab_t10",
+        "name": "Suhu dari Python",
+        "topic": "iot/2410020174/sensor/suhu",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "broker_t10",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 200,
+        "y": 100,
+        "wires": [
+            [
+                "t10_parse"
+            ]
+        ]
+    },
+    {
+        "id": "t10_parse",
+        "type": "function",
+        "z": "tab_t10",
+        "name": "Parse Float",
+        "func": "msg.payload = parseFloat(msg.payload);\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 100,
+        "wires": [
+            [
+                "t10_gauge"
+            ]
+        ]
+    },
+    {
+        "id": "t10_gauge",
+        "type": "ui_gauge",
+        "z": "tab_t10",
+        "name": "Suhu",
+        "group": "grp_t10_monitoring",
+        "order": 1,
+        "width": "6",
+        "height": "4",
+        "gtype": "gage",
+        "title": "Suhu (°C)",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 50,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "28",
+        "seg2": "32",
+        "diff": false,
+        "className": "",
+        "x": 640,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "t10_switch",
+        "type": "ui_switch",
+        "z": "tab_t10",
+        "name": "Switch Relay",
+        "label": "Relay (GPIO 26)",
+        "tooltip": "Klik untuk ON/OFF",
+        "group": "grp_t10_kontrol",
+        "order": 1,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "decouple": "false",
+        "topic": "iot/2410020174/aktuator/relay",
+        "topicType": "str",
+        "style": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 200,
+        "y": 200,
+        "wires": [
+            [
+                "t10_out_relay"
+            ]
+        ]
+    },
+    {
+        "id": "t10_out_relay",
+        "type": "mqtt out",
+        "z": "tab_t10",
+        "name": "Perintah Relay",
+        "topic": "",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_t10",
+        "x": 440,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "t10_slider",
+        "type": "ui_slider",
+        "z": "tab_t10",
+        "name": "Slider PWM",
+        "label": "PWM LED (GPIO 2)",
+        "tooltip": "Geser untuk mengatur kecerahan 0-255",
+        "group": "grp_t10_kontrol",
+        "order": 2,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "outs": "end",
+        "topic": "iot/2410020174/aktuator/pwm",
+        "topicType": "str",
+        "min": 0,
+        "max": 255,
+        "step": 1,
+        "className": "",
+        "x": 200,
+        "y": 280,
+        "wires": [
+            [
+                "t10_out_pwm"
+            ]
+        ]
+    },
+    {
+        "id": "t10_out_pwm",
+        "type": "mqtt out",
+        "z": "tab_t10",
+        "name": "Perintah PWM",
+        "topic": "",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_t10",
+        "x": 440,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "t10_in_srelay",
+        "type": "mqtt in",
+        "z": "tab_t10",
+        "name": "Status Relay (feedback)",
+        "topic": "iot/2410020174/status/relay",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "broker_t10",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 200,
+        "y": 360,
+        "wires": [
+            [
+                "t10_txt_relay"
+            ]
+        ]
+    },
+    {
+        "id": "t10_txt_relay",
+        "type": "ui_text",
+        "z": "tab_t10",
+        "group": "grp_t10_kontrol",
+        "order": 3,
+        "width": "6",
+        "height": "1",
+        "name": "Status Relay",
+        "label": "Status Relay",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 700,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "t10_in_spwm",
+        "type": "mqtt in",
+        "z": "tab_t10",
+        "name": "Status PWM (feedback)",
+        "topic": "iot/2410020174/status/pwm",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "broker_t10",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 200,
+        "y": 420,
+        "wires": [
+            [
+                "t10_txt_pwm"
+            ]
+        ]
+    },
+    {
+        "id": "t10_txt_pwm",
+        "type": "ui_text",
+        "z": "tab_t10",
+        "group": "grp_t10_kontrol",
+        "order": 4,
+        "width": "6",
+        "height": "1",
+        "name": "Status PWM",
+        "label": "Status PWM",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 700,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "broker_t10",
+        "type": "mqtt-broker",
+        "name": "Mosquitto Lokal T10",
+        "broker": "localhost",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true
+    },
+    {
+        "id": "grp_t10_monitoring",
+        "type": "ui_group",
+        "name": "Monitoring",
+        "tab": "ui_tab_t10",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "grp_t10_kontrol",
+        "type": "ui_group",
+        "name": "Kontrol",
+        "tab": "ui_tab_t10",
+        "order": 2,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "ui_tab_t10",
+        "type": "ui_tab",
+        "name": "Kontrol Relay & PWM",
+        "icon": "dashboard",
+        "order": 2,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "431054d67ba59744",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
